@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+.ansible-venv
+__pycache__
+.pytest_cache
+*.py[cod]
+*.db
+.env
+terraform/.terraform
+terraform/*.tfstate*
+ansible/.cache
