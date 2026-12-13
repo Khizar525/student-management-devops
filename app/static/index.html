@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DEVOPS DEMO APPLICATION</p>
+        <h1>Student Management</h1>
+        <p class="subtitle">A simple CRUD application deployed with Docker.</p>
+      </div>
+      <a class="api-link" href="/docs" target="_blank" rel="noreferrer">API documentation ↗</a>
+    </header>
+
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">STUDENT RECORD</p>
+          <h2 id="form-title">Add a student</h2>
+        </div>
+        <span class="status-dot">API ready</span>
+      </div>
+      <form id="student-form">
+        <input id="student-id" type="hidden">
+        <label>Full name<input id="name" name="name" required minlength="2" maxlength="100" placeholder="e.g. Ayesha Khan"></label>
+        <label>Email address<input id="email" name="email" type="email" required placeholder="ayesha@example.com"></label>
+        <div class="form-row">
+          <label>Department<input id="department" name="department" required minlength="2" maxlength="100" placeholder="Software Engineering"></label>
+          <label>Semester<select id="semester" name="semester" required>
+            <option value="">Select semester</option>
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+            <option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option>
+          </select></label>
+        </div>
+        <div class="form-actions">
+          <button id="submit-button" class="button primary" type="submit">Add student</button>
+          <button id="cancel-button" class="button secondary hidden" type="button">Cancel edit</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">RECORDS</p><h2>All students</h2></div>
+        <span id="student-count" class="count">0 students</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Student</th><th>Department</th><th>Semester</th><th>Actions</th></tr></thead>
+          <tbody id="students-body"><tr><td colspan="5" class="empty">Loading students…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Student Management System · FastAPI · PostgreSQL · Docker</footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

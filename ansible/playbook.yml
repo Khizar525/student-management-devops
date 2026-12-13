@@ -1,0 +1,40 @@
+---
+- name: Prepare the Student Management deployment environment
+  hosts: local
+  connection: local
+  gather_facts: true
+
+  vars:
+    project_root: "{{ playbook_dir }}/.."
+    app_venv: "{{ project_root }}/.ansible-venv"
+    postgres_user: student_user
+    postgres_password: change-me-for-local-demo
+    postgres_db: student_db
+    app_port: 8000
+    docker_network_name: student-management-net
+    postgres_volume_name: student-management-db-data
+
+  tasks:
+    - name: Ensure the local virtual-environment directory exists
+      ansible.builtin.file:
+        path: "{{ app_venv }}"
+        state: directory
+        mode: "0755"
+
+    - name: Install application and test dependencies in an isolated virtual environment
+      ansible.builtin.pip:
+        requirements: "{{ project_root }}/requirements-dev.txt"
+        virtualenv: "{{ app_venv }}"
+        virtualenv_command: "{{ ansible_python.executable }} -m venv"
+
+    - name: Generate the Docker Compose environment configuration
+      ansible.builtin.template:
+        src: templates/compose.env.j2
+        dest: "{{ project_root }}/.env"
+        mode: "0600"
+
+    - name: Validate the rendered Docker Compose configuration
+      ansible.builtin.command:
+        cmd: docker compose config --quiet
+        chdir: "{{ project_root }}"
+      changed_when: false
