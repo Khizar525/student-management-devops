@@ -269,6 +269,8 @@ Student fields: `name`, `email`, `department`, and `semester` (1–8). Email add
 
 Capture your own screenshots after each command succeeds. Keep the editable files in the GitHub repository; the screenshots are supporting evidence, not a replacement for source code.
 
+Store local screenshot images and archives in `submission-evidence/`. This folder is intentionally excluded from Git so submission evidence stays separate from the source repository.
+
 | Assignment task | Suggested evidence |
 |---|---|
 | 1. Git/GitHub | Repository page, branch list, commit graph, feature-branch merge |
